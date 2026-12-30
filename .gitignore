@@ -1,0 +1,5 @@
+/build/
+/dist/
+/download/
+__pycache__/
+*.o

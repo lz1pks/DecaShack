@@ -1,0 +1,311 @@
+# What this program does
+DecaShack {VERSION} is one program for amateur radio digital modes on the PC. It hears the radio through the sound card, shows what it decodes, and sends through the sound card. With a control cable it also sets the frequency and keys the transmitter.
+
+## The modes
+- **FT8, FT4, FT2**: short contacts in fixed time slots, also with weak signals. The program sends the messages in the right order.
+- **JS8**: typed text with the strength of FT8. Works with JS8Call.
+- **PSK31, RTTY**: live typing, the classic keyboard modes.
+- **Olivia**: live typing, slow, for weak and fading signals.
+- **CW**: Morse, received as text and sent from the keyboard.
+- **WSPR**: a beacon that shows how far low power reaches.
+- **Stork HF**: messages and files between two stations with DecaShack. Received data is checked and repeated where needed.
+
+## Around the modes
+- Log with search, editing, import and export; map; awards; notice of new countries.
+- Control of 102 radios from Yaesu, Kenwood and Icom, and the ALT-512.
+- Optional uploads to QRZ.com, eQSL.cc and LoTW, and reports to PSK Reporter and WSPRnet.
+
+You need an amateur radio licence to transmit. Receiving needs only a radio and a sound input.
+
+# First steps
+## 1. Connect
+- Radio headphone, speaker or data output to the sound input of the PC.
+- Sound output of the PC to the microphone or data socket of the radio. A microphone socket needs an attenuator, roughly 100:1, or it is overloaded.
+- Control cable (CAT) to a COM port or USB, if you have one.
+
+## 2. Settings
+Press "Settings..." at the top right.
+- Enter your callsign and grid locator, better with 6 characters, for example KN22AB.
+- Choose the sound input and output that go to the radio.
+- Choose the radio, its CAT port and the speed. The speed must match the menu of the radio.
+- Choose how the transmitter is keyed: a CAT command, the RTS or DTR line, or VOX.
+
+## 3. Listen
+- Set the radio to USB, choose FT8 and a band.
+- Move "Mic / Line in" until the RX meter is green, about -40 to -10 dB.
+- After 15 to 30 seconds the first stations appear.
+
+## 4. Transmit for the first time
+- Connect a dummy load and set the radio to low power. Speech processor off.
+- Press "Tune". Raise "Speaker / Line out" until the ALC of the radio just starts to move, then go back a little.
+- Check that the radio returns to receive. **STOP TX** or **Esc** ends any transmission.
+- Start with 20 to 30 W: most of these modes run the transmitter at full duty.
+
+# Main window
+- **Frequency**: type it in MHz, choose USB or LSB, press "Set radio". The band list loads the usual frequency of the mode.
+- **Store** keeps your own frequency for this mode and band. "Restore standard freqs" in Settings removes it.
+- **Tune** sends a steady tone for adjusting. **STOP TX** ends everything.
+- **RECEIVE / TRANSMIT** shows what happens now.
+- **Mode buttons**: the green dot marks the mode in use.
+- **Meter**: receive level; while transmitting the power and the SWR, if the radio reports them.
+- **Audio Hz**: where in the 3 kHz window you send. A click in the waterfall sets it too.
+- **Waterfall**: signals over time. The white lines show your place, red while transmitting.
+- **Time bar** in the modes with slots: seconds inside the slot, your transmit time and the moment of decoding.
+- **Status line** at the bottom: last event, online services, UTC time and your callsign.
+
+Point at any callsign with the mouse to see its country. It is the country the callsign belongs to; the operator may be elsewhere.
+
+The usual frequencies are habits, not rules. Check the band plan of your country.
+
+# Radio control and SWR
+- Choose the radio in Settings. The top line then shows, for example, "TS-570D connected".
+- "Radio not answering": check port, cable, speed, and for Icom the CI-V address.
+- Some older radios have no transmit command. Use RTS, DTR or VOX. Settings tells you which.
+- Radios that take RTS for flow control (such as the TS-570D) need another line or the CAT command for keying.
+
+## SWR and power
+If the radio reports them, both are shown while transmitting, for example "TX 40 W  SWR 1.6". "~" marks an estimate. If the SWR stays above the limit in Settings, the program stops the transmission.
+- "no meter" means there is **no protection**.
+- Tune is not stopped, so that you can adjust an antenna tuner.
+- Test the stop at low power before you rely on it. It does not replace the protection of the radio.
+
+If the PC freezes while transmitting with CAT keying, the radio stays in transmit until you switch it back yourself. Do not leave it unattended.
+
+## Radio power
+The slider **Radio power** sets the transmit power of the radio itself, by CAT. It needs working radio control.
+- It shows what is set on the radio and follows its knob within a few seconds. Kenwood and Yaesu: watts. Icom: per cent.
+- The program never changes the power on its own. The new value is sent when you release the mouse. The arrow keys move it in steps of one. The mouse wheel does nothing here.
+- During a transmission the new value waits and goes to the radio afterwards. To stop at once, use STOP TX.
+- If the radio does not accept a value, the slider goes back to what the radio reports.
+- **"not by CAT"**: there is no known command for this radio, for example the IC-706 family, the FT-817 to FT-897 and the ALT-512. Use the menu of the radio.
+- TS-480HX and FTDX101MP: the slider ends at 100 W until the radio itself is once set higher.
+- With an amplifier behind the radio, check the drive it allows before you move this slider.
+
+"TX level" is something else: the strength of the tone. Do not use it to set the power.
+
+# Sound levels
+- **Mic / Line in** sets the receive level. The RX meter should be green; red means overload.
+- **TX level** is the strength of the tone inside the program. 50 % is a good place.
+- **Speaker / Line out** is the output level of Windows. Set the drive of the radio with it.
+
+**Mic / Line in** and **Speaker / Line out** move the levels of Windows itself, so other programs with the same sound device are affected.
+
+ALC should stay at or just below zero. Too much drive makes the signal wide, disturbs others and spoils the fast speeds of Stork. Speech processor off.
+
+# FT8, FT4 and FT2
+Both stations send in turns. A slot lasts 15 seconds in FT8, 7.5 in FT4 and 3.75 in FT2.
+- **Call CQ** calls everybody. If somebody answers, the program sends the reports and the end by itself and logs the contact.
+- **Double-click a line** to answer that station.
+- **Transmit on/off** arms and disarms the transmitter.
+- The six lines at the right are the messages of the contact. A click sends that one next.
+- "Transmit in even slots" chooses your turn when you call CQ.
+
+## Colours
+- Green: CQ from a new station. Grey: already worked. Red: a message to you.
+- Magenta: a country you have never worked. Orange: a country new on this band.
+
+## If you hear stations but nobody answers
+Check the clock, choose a free place in the waterfall, and look at pskreporter.info to see who hears you.
+
+FT2 is a young mode. It follows the published structure and has worked on the air with other FT2 programs.
+
+# Automatic contacts
+- **Auto: call CQ** calls CQ, answers the stations that call you, finishes and logs each contact, then takes the next caller.
+- **Auto: answer CQ** calls the strongest station calling CQ that you have not worked on this band and mode.
+
+Both stop with STOP TX, Esc, a change of mode or band, an error, high SWR, and when nobody touches the PC for the time in Settings.
+
+**Stay at the radio.** Many licences ask for an operator in control, and some awards do not accept fully automatic contacts.
+
+# JS8
+Typed text in time slots, compatible with JS8Call.
+- Write in the lower box and press Send. The text goes to "His call"; with that box empty it goes to everybody.
+- Double-click a message to take over callsign, report and frequency.
+- All four speeds are received at once. "My speed" is for sending.
+- A tick box lets the program answer SNR?, GRID?, INFO? and HEARING? by itself.
+
+Not included: message store and relay, automatic heartbeats, APRS.
+
+# What is being sent
+While you transmit in PSK31, RTTY, Olivia, CW or JS8, a white line at the bottom of the waterfall shows your text. Red: on the air now. Grey: sent. Black: still to come. At the right are the characters sent and the time left.
+
+Olivia and JS8 send several characters at the same time, so these are red together. FT8, FT4, FT2, WSPR and Stork send the message as a whole and have no such mark.
+
+# Data rate and SNR
+The line under the waterfall shows, in all modes except WSPR:
+- **SNR:** signal to noise ratio of the other station in dB, counted in 2500 Hz as in FT8. "~" means only roughly: a narrow filter in the radio or another signal is close.
+- **Now:** user data in bits per second over the last seconds, both directions. One character counts as 8 bits, an FT8, FT4 or FT2 message as 77.
+- **The contact:** callsign, time, average, lowest and highest rate. The average includes all pauses. Lowest and highest are measured only while data flows, so the lowest can be above the average.
+
+Stork counts only data that arrived without errors, as sent on the air: text is compressed first, so the number of characters can be higher. The other modes do not check the text, so wrong characters count too.
+
+# Contact data
+Press "Contact data". The window lists what each contact achieved: time, average, lowest and highest rate, SNR, data sent and received, distance and more. It is separate from the log; deleting here does not change the log.
+- A contact is recorded by itself when it ends: when you log it, or when you change or clear the callsign. Stork: when you disconnect. Something must have gone both ways.
+- Counting begins when "His call" (FT8: "DX call") is filled in, so take the callsign over early.
+- What the two of you still send in the five minutes after logging is not counted.
+- Below the list, "Statistics by" groups the contacts shown by mode, type, band, SNR, distance, country, station, hour or month. Search and the two lists above limit the contacts first.
+- "Type" is the kind of Olivia, the speed of JS8, your CW speed, or the fastest Stork level used.
+- "Repeats" (Stork only): the share of blocks that had to be sent again or arrived unreadable. A high value explains a low speed. "Course..." shows both sides separately.
+- "Power" and "SWR": the highest values the radio reported by CAT while you were sending in this contact. "~" is an estimate, "%" is per cent of full power. Empty: the radio gave no reading.
+- "Export..." writes a table for Excel. The data are in contacts.csv in the save folder.
+
+## Course of a contact
+Double-click a contact, or choose it and press "Course...". The upper part shows the data rate over time, sent and received; the lower part shows the SNR of the other station, so you see the fading. Point at a place to read the values. In long contacts the steps of time are longer.
+
+## Speed and SNR
+"Speed and SNR..." shows how fast the data came at which SNR, for the contacts in the list. Best for Stork and Olivia.
+- "Speed during the contact": every point is a short piece of a contact, only data received, with the SNR of that same piece.
+- "Highest", "Average" and "Lowest speed": every point is a whole contact, both directions together.
+- Choose a type to mark it. The line is the mean for each 5 dB, where there are at least 3 points.
+- Point at a dot to see the contact; click it to see its course.
+
+Recording begins with version 2.9; course, repeats, power and SWR with version 2.10. Older contacts have no such data.
+
+# PSK31 and RTTY
+- Click a signal in the waterfall. Its text appears in the large box below it.
+- Write in the lower box and press Send. Shift+Enter starts a new line without sending.
+- Double-click a callsign or locator in the received text to take it over.
+- **Log QSO** saves the contact.
+
+## Ready texts, F1 to F5
+Right-click a button with an empty text box to edit its text; right-click it again to store it. {MY}, {HIS}, {GRID}, {RIG}, {RST} and {SNR} (measured, in dB) are filled in when sending.
+
+## RTTY
+45.45 baud, 170 Hz shift, capital letters. Leave the radio in USB or LSB, not in its RTTY mode. If a strong signal gives only nonsense, tick "Reverse". Full duty: reduce the power.
+
+# Olivia
+Used like PSK31, but much slower. It still reads signals you can hardly hear.
+- Choose "Tones / bandwidth". **Both stations must use the same.** 8/250 and 16/500 are common, 32/1000 where there is room.
+- A click in the waterfall sets the middle of the signal. The program finds signals a little beside it.
+- Text appears in blocks, up to about 4 seconds late.
+- Plain Latin letters, figures and signs only. Full duty: reduce the power.
+
+# CW
+- Click a signal in the waterfall. "Match received" copies its speed.
+- Write in the lower box and press Send, or use F1 to F5.
+- Prosigns: <AR> <SK> <BT> <KN> <AS> <SN>
+
+The program sends a keyed tone through SSB. **Leave the radio in USB, not CW**, speech processor off and drive low: overdrive puts extra signals on the air.
+
+# WSPR
+A beacon with callsign, locator and power. It is not for contacts, and nothing goes into the log. A slot lasts 2 minutes.
+
+## Receiving
+Leave the program in WSPR. The list shows report, frequency, drift, callsign, locator, power, distance and country. The stations appear on the map too.
+
+## Transmitting
+- **Power in text**: choose what the radio is set to. It only goes into the beacon text and does not set the radio. The slider "Radio power" above does that. 5 W or less is usual.
+- **Send once, next slot** sends one beacon.
+- **Beacon** sends in the chosen share of the slots and switches itself off after the chosen time.
+- It transmits for almost 2 minutes at full duty. A beacon without you near the radio may need a special permission: check your licence.
+
+## WSPRnet
+wsprnet.org collects reports from all over the world. Look there to see who heard you.
+
+To report the stations **you** hear, open Settings, "Online services...", and tick "Report the WSPR stations I hear to WSPRnet". It is off until you do. See "Online services and privacy".
+
+# Stork HF
+A mode of this program for messages and files between two stations with DecaShack.
+- Enter the callsign and press Connect. Both stations use the same sideband, normally USB.
+- Choose **Message** or **File**, then Send. You can also drop a file on the window.
+- Received files are checked and saved in the folder in Settings.
+- The speed follows the quality of the path by itself.
+- **Broadcast** sends up to 86 characters to everyone, without acknowledgement.
+
+The signal is about 2.4 kHz wide. Check that this is allowed where you use it, and pick a clear frequency. There are no agreed frequencies; those in the program are suggestions. Nothing is encrypted. The description is in docs/STORK_SPEC.md of the full package.
+
+# Log, awards and map
+## View log
+- Type in "Search": callsign, country, locator, date, band or mode. Several words narrow it down.
+- A click on a column title sorts. A double-click changes a contact, the Del key deletes after a question. The log is copied first.
+- **Import...** reads ADIF files of other programs. Do this first, or nearly every country counts as new.
+- **Export...** writes ADIF or CSV.
+
+The log is the file log.adi in the folder chosen in Settings. Copy it from time to time.
+
+## Awards
+Countries or locators, band by band: W = worked, C = confirmed. The lists above show all, only worked, only missing or not confirmed, for one band or any. "Import old log..." adds the contacts of another program (ADIF file); they count at once. The country is guessed from the callsign, so this is a guide and not the official count.
+
+## Map
+Stations heard (blue) and worked (red) since the program was started. The mouse wheel zooms, dragging moves. A ring instead of a dot means the locator is not known: it stands in the middle of the country.
+
+# Online services and privacy
+Open Settings, "Online services...". **Everything there is off until you switch it on**, and each service can be switched off again.
+- **QRZ.com, eQSL.cc, LoTW**: each contact you log is sent there, with both callsigns, time, band, mode, reports and locators. You need an account; QRZ asks for a paid subscription. Key and password are stored encrypted for your Windows user.
+- **PSK Reporter**: stations heard in FT8, FT4, FT2 and JS8. Your callsign, locator and radio model become public.
+- **WSPRnet**: stations heard in WSPR, with report, time, frequency, drift, locator and power. Your callsign and locator become public.
+- **Link to other programs**: messages on your own PC or network, for GridTracker and similar programs.
+
+## Reports to WSPRnet
+- They go out a few seconds after each decoding. The status line shows "WSPRnet 5 sent".
+- Without a network they are tried again for 2 hours. Those not yet sent when you close the program are lost.
+- With radio control, nothing is reported while the radio does not answer or was retuned. **Without radio control the program believes the frequency at the top left.** Keep it equal to the radio, or false reports go out.
+- The program tries a secure connection first and uses a plain one if the site offers no other. The reports are public in any case.
+
+## Without your doing
+- To correct the time the program asks public time servers. Only a time question is sent, without callsign. You can switch it off in Settings.
+- Nothing else is sent. There are no statistics and no search for updates.
+
+# Time
+FT8, FT4, FT2, JS8 and WSPR need the right time: within about half a second, in WSPR about one second.
+
+The program compares its clock with time servers about every 30 minutes and corrects itself. The Windows clock is not changed. "(PC -7.3 s)" in the status line means that the PC clock is 7.3 seconds slow.
+
+Without internet the program uses the signals of other stations, which is less exact. A yellow warning in the time bar means that the time still seems wrong.
+
+# Keys
+- **Esc**: stop transmitting at once, or close the log, awards or help window.
+- **F1 to F5**: ready texts in PSK31, RTTY, Olivia, CW, JS8 and Stork.
+- **Enter / Shift+Enter**: in the text box, send / new line.
+- **Double-click**: in lists and received text, take over a station.
+- **Del** in the log: delete the selected contacts, after a question.
+- **+ and -** or the mouse wheel on the map: zoom.
+
+# If something does not work
+- **Nothing is decoded**: is the RX meter green? Is the right sound input chosen? Is the radio in USB? Is the time right? Do you see signals in the waterfall?
+- **The radio does not transmit**: check the keying in Settings. With VOX, raise the output level a little.
+- **The radio transmits, but without power**: the drive is too low, or the radio takes the sound from another socket. Look at its data mode and "Radio's data mode" in Settings.
+- **The radio transmits as soon as the program starts**: the cable keys with RTS or DTR. Choose another line in Settings.
+- **"no control" at a slider**: the sound device offers no level. Use "TX level" or the volume knob of the radio.
+- **"radio not answering"**: only one program at a time can use the COM port. Close the others.
+- **Windows warns about an unknown publisher**: the program is not signed. That is normal for small free programs, but take it only from somebody you trust.
+- **WSPRnet or PSK Reporter shows nothing**: is the service ticked? Are callsign and locator entered? Does the frequency at the top left equal the radio?
+
+More details, tables of radios and frequencies, and the list of what was tested are in README.md of the package.
+
+# About and copyright
+**DecaShack {VERSION}**
+Copyright (C) 2026 LZ1PKS
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License, version 3, as published by the Free Software Foundation.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. The full text is under "Licence: GNU GPL 3" in this window and at https://www.gnu.org/licenses/.
+
+## If you give the program to others
+You may copy it, give it away and change it. The licence asks for three things:
+- Pass on the source code too. It is in the package DecaShack-{VERSION}-full.zip.
+- Keep the copyright and licence notices.
+- Changed versions stay under the same licence and say that they were changed.
+
+## Work of others in this program
+- **JS8Call** by Jordan Sherer KN4CRD, Allan Bazinet W6BAZ and others: word list, tables and message format of JS8. GPL version 3.
+- **ft8_lib** by Karlis Goba: FT8 and FT4 coding. MIT.
+- **KISS FFT** by Mark Borgerding. BSD.
+- **Mbed TLS** by its contributors: secure connections. GPL 2 or later.
+- **zlib** by Jean-loup Gailly and Mark Adler.
+- **Country list** by Jim Reisert AD1C, country-files.com. MIT.
+- **World map** by Natural Earth, public domain, through world-atlas by Michael Bostock. ISC.
+- **Certificate list** of the Mozilla project. MPL 2.0.
+- **MinGW-w64 and GCC** runtime libraries.
+
+The notices are under "Work of others: notices".
+
+## With thanks
+- **WSJT-X** by Joe Taylor K1JT and others: protocols of FT8, FT4 and WSPR.
+- **Pawel Jalocha SP9VRC**: Olivia. **Peter Martinez G3PLX**: PSK31.
+- **fldigi and flrig** by David Freese W1HKJ and others, and **Hamlib**: used to learn from and to compare with.
+
+The WSJT-X and JS8Call authors ask for this notice: "The algorithms, source code, look-and-feel of WSJT-X and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, JT4, JT6M, JT9, JT44, JT65, JTMS, Q65, QRA64, ISCAT, and MSK144 are Copyright (C) 2001-2021 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; and other members of the WSJT Development Group. Further, the source code of JS8Call contains material Copyright (C) 2018-2019 by Jordan Sherer, KN4CRD."
+
+DecaShack is not connected with or endorsed by any of these authors. Names of radios, programs and web sites belong to their owners and only say what DecaShack works with.
