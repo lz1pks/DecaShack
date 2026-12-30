@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DecaShack ham radio software</title>
+<meta name="description" content="Free ham radio software for Windows XP to today: FT8, FT4, FT2, JS8, PSK31, RTTY, Olivia, CW, WSPR and Stork HF, with radio control, log, awards and map.">
+<meta name="google-site-verification" content="KaHRpYOW0yo2Bn4lZUzc0Jj4pRdzRZ-lT0kRtDLF6n8">
+<link rel="canonical" href="https://lz1pks.github.io/DecaShack/">
+<link rel="icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DecaShack: ten digital modes in one 5 MB program">
+<meta property="og:description" content="Free ham radio software for Windows XP to today, with radio control, log, awards and map.">
+<meta property="og:url" content="https://lz1pks.github.io/DecaShack/">
+<meta property="og:image" content="https://lz1pks.github.io/DecaShack/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e2490">
+<link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+  <nav class="wrap" aria-label="Main">
+    <a class="logo" href="#top" id="top"><img src="img/icon.png" alt="" width="34" height="34">DecaShack</a>
+    <div class="links"><a href="#modes">Modes</a><a href="#radios">Radios</a><a href="#tested">Tested</a><a href="https://github.com/lz1pks/DecaShack">GitHub</a><a class="nb" href="#download">Download</a></div>
+  </nav>
+  <div class="wrap lead">
+    <h1>Ten digital modes in one 5&nbsp;MB program</h1>
+    <div>
+      <p>DecaShack decodes, transmits, logs and controls your radio. It is free ham radio software for Windows, from XP to today, and there is nothing to install.</p>
+      <p class="btns"><a class="btn" href="https://github.com/lz1pks/DecaShack/releases/download/v2.12/DecaShack-2.12-Windows7.zip">Download for Windows 7 and later</a><a class="btn alt" href="https://github.com/lz1pks/DecaShack/releases/download/v2.12/DecaShack-2.12-XP.zip">Windows XP</a></p>
+    </div>
+  </div>
+  <div class="band" tabindex="0" role="group" aria-label="Waterfall with the ten signals. Press a name to hear it.">
+    <div class="fall"><img src="img/band.webp" width="2800" height="720" alt="Waterfall picture of the ten signals side by side, from narrow Morse code to the wide Stork signal"><div id="tags"></div></div>
+  </div>
+  <p class="wrap cap">These are the program's own signals, drawn to scale: frequency across, 14 seconds down. Press a name to hear it.</p>
+</header>
+
+<main id="main">
+<section class="wrap shot">
+  <div class="txt">
+    <h2>See at once who is worth calling</h2>
+    <p>Each decoded line shows the country and, when the locator is known, the distance. Colours come from your own log.</p>
+    <ul class="key">
+      <li><i style="background:#b0116f"></i>A country you have never worked</li>
+      <li><i style="background:#ffc66b"></i>New on this band</li>
+      <li><i style="background:#bfeac6"></i>A new station calling CQ</li>
+      <li><i style="background:#d5d7db"></i>Already worked</li>
+    </ul>
+    <p>Double-click a line to answer. DecaShack finishes the contact and logs it.</p>
+  </div>
+  <figure><img src="img/s-main.webp" width="2070" height="1539" alt="Main window in FT8: sliders, waterfall, time bar and a list of decoded stations with distance and country"><figcaption>Simulated band with invented stations, as in all pictures here.</figcaption></figure>
+</section>
+
+<section id="modes" class="modes"><div class="wrap">
+  <h2>From Morse code to file transfer</h2>
+  <div id="grid" class="grid"></div>
+  <p class="new"><b>New:</b> a slider sets the power of your radio. PSK31, RTTY, Olivia and CW now show the SNR too, and every contact shows its data rate.</p>
+</div></section>
+
+<section class="sea"><div class="wrap">
+  <div class="two"><h2>Your session on a world map</h2><p>Stations appear as you hear them, with callsign and band. Worked ones turn red. Zoom with the mouse wheel, choose a band, or point at a callsign to see its country.</p></div>
+  <img src="img/s-map.webp" width="1760" height="1040" loading="lazy" alt="World map window with heard stations marked by callsign and band">
+</div></section>
+
+<section class="wrap pair">
+  <figure><img src="img/s-log.webp" width="1500" height="897" loading="lazy" alt="Log window with 74 contacts, search box and import and export buttons"><h3>A log you can search</h3><p>Type <kbd>germany ft8</kbd> and see the matches. Edit, import and export in ADIF or CSV. Each change keeps a copy of the old log.</p></figure>
+  <figure><img src="img/s-aw.webp" width="1500" height="887" loading="lazy" alt="Awards window: countries by band, marked as worked or confirmed, with a button to import an old log"><h3>Your countries, band by band</h3><p>Yellow is worked, green is confirmed, an empty field is still missing. It does the same for locators. Import your old logs and they count at once.</p></figure>
+</section>
+
+<section class="does"><div class="wrap">
+  <h2>It also takes care of the rest</h2>
+  <dl>
+    <div><dt>Automatic contacts</dt><dd>It can call CQ and answer callers, or look for new stations. It stops when nobody has touched the PC for a set time, normally 15 minutes.</dd></div>
+    <div><dt>Radio power</dt><dd>A slider sets the output of the radio itself. It works with 42 radios, such as the TS-570D and the IC-7300, but not with the IC-706 family or the FT-817 to FT-897.</dd></div>
+    <div><dt>Contact data</dt><dd>For each contact it keeps how long it took, how fast the data came and at which SNR. See it as a table, as statistics or as a chart.</dd></div>
+    <div><dt>SWR stop</dt><dd>If the SWR stays above your limit, transmission ends. This works with radios that report SWR to the PC. Test it at low power first.</dd></div>
+    <div><dt>Exact time</dt><dd>FT8 needs a clock right to about half a second. The program corrects its own time and leaves the Windows clock alone.</dd></div>
+    <div><dt>Online logbooks</dt><dd>Uploads to QRZ.com, eQSL.cc and LoTW, and reports to PSK Reporter and WSPRnet.</dd></div>
+    <div><dt>Other programs</dt><dd>Speaks the WSJT-X message format, so programs such as GridTracker can follow along.</dd></div>
+    <div><dt>Privacy</dt><dd>No account, no adverts, no statistics. Uploads are off until you switch them on. By default it only asks public servers for the time.</dd></div>
+  </dl>
+</div></section>
+
+<section class="wrap old">
+  <div><h2>That old PC in the shack is good enough</h2>
+  <p>DecaShack is written for processors like the Core 2 Duo E8200 and the Pentium M. It needs SSE2, so a Pentium 4 will do. A separate version runs on Windows XP SP3 and has the same functions.</p></div>
+  <div class="fig"><b>1.3 to 1.8 s</b><p>to decode 13 to 20 FT8 messages from recordings of a busy band, with the XP version held to 15 to 20&nbsp;% of one 2.1&nbsp;GHz core.</p></div>
+</section>
+
+<section id="radios" class="radios"><div class="wrap">
+  <div><h2>Is your radio on the list?</h2>
+  <p>102 radios can be controlled: 49 Icom, 33 Yaesu, 19 Kenwood and the Aerial-51 ALT-512. Other radios can be used with VOX and the frequency set by hand.</p>
+  <label for="q">Radio model</label><input id="q" type="search" placeholder="for example 7300 or TS-570" autocomplete="off">
+  <p id="n" class="n" role="status"></p></div>
+  <ul id="rigs" tabindex="0" aria-label="Radios"></ul>
+  <p class="note">The radio commands were compared with Hamlib and tested on emulated radios. The TS-570D and the IC-706MKIIG are also proven as real radios. With any other, make your first transmission into a dummy load at low power.</p>
+</div></section>
+
+<section class="wrap kes">
+  <div><h2>Stork HF, a new mode for messages and files</h2>
+  <p>Stork was designed for DecaShack. It sends text and files between two stations, repeats what was lost and adapts its speed to the path. It is about 2350&nbsp;Hz wide, so it needs the full width of a normal SSB filter.</p>
+  <p>The code and the <a href="https://github.com/lz1pks/DecaShack/blob/main/docs/STORK_SPEC.md">full description</a> are open. So is the <a href="https://github.com/lz1pks/DecaShack/blob/main/docs/COMPARISON.md">comparison</a> with VARA, PACTOR, ARDOP and others.</p></div>
+  <figure class="bars"><h3>Speed on a poor, fading HF path</h3><div id="bars"></div><figcaption>User data in bits per second, by signal-to-noise ratio (peak power, noise in 3 kHz). Simulated; Stork has not been tested on the air yet.</figcaption></figure>
+</section>
+
+<section id="tested" class="tested"><div class="wrap">
+  <h2>What has been tested, and what has not</h2>
+  <div class="cols">
+    <div><h3>With real radios</h3><p>Works reliably, reported by the author, LZ1PKS:</p><ul><li>Kenwood TS-570D and Icom IC-706MKIIG</li><li>All modes except Stork HF</li><li>FT2 with stations using other programs</li><li>Automatic SWR stop and the power slider, with the TS-570D</li><li>Uploads to QRZ.com, eQSL.cc and LoTW</li><li>Reports to PSK Reporter and WSPRnet</li></ul></div>
+    <div><h3>On the test bench</h3><ul><li>FT4 and WSPR in both directions against WSJT-X 2.7</li><li>JS8 against the JS8Call decoder</li><li>Olivia against the modem code of fldigi</li><li>Automatic contacts, clock, log and map</li></ul></div>
+    <div><h3>Waiting for your report</h3><ul><li>The other 100 radios</li><li>Stork with real radios, on the air</li><li>FT2 contacts on QRZ.com and eQSL.cc</li></ul><p><a href="https://github.com/lz1pks/DecaShack/issues">Tell us how it went</a></p></div>
+  </div>
+</div></section>
+
+<section id="download" class="down"><div class="wrap">
+  <h2>Download DecaShack 2.12</h2>
+  <p class="d">Unzip, start the program, enter your callsign and locator. The Help button explains the rest. You need an amateur radio licence to transmit.</p>
+  <div class="files">
+    <a href="https://github.com/lz1pks/DecaShack/releases/download/v2.12/DecaShack-2.12-Windows7.zip"><b>Windows 7 and later</b><span>Zip, 3.2 MB</span></a>
+    <a href="https://github.com/lz1pks/DecaShack/releases/download/v2.12/DecaShack-2.12-XP.zip"><b>Windows XP SP3</b><span>Zip, 3.3 MB</span></a>
+    <a href="https://github.com/lz1pks/DecaShack/releases/download/v2.12/DecaShack-2.12-full.zip"><b>Everything, with source code</b><span>Zip, 13.3 MB, also has the 64-bit program</span></a>
+  </div>
+  <p class="d">Windows may warn that the publisher is unknown, because the program is not signed. To be sure you have the original file, compare its checksum.</p>
+  <details><summary>SHA-256 checksums</summary><dl class="sum"><dt>DecaShack-2.12-Windows7.zip</dt><dd>9bb7ef069b24c9d4e308ee4f388f67bbb94cd551ba663ed9b085e553ff163e00</dd><dt>DecaShack-2.12-XP.zip</dt><dd>49e54068608eff7d896c138e7c98cca97293137b481b244d704c38456ed12802</dd><dt>DecaShack-2.12-full.zip</dt><dd>f141b114caa7cc9400d91b72537247df21bbc285d6953c9ebd70eb40c37fc49f</dd></dl></details>
+</div>
+<footer class="wrap">
+  <div><p>© 2026 LZ1PKS, with Claude (the AI of Anthropic) as co-author. Free software under the <a href="https://github.com/lz1pks/DecaShack/blob/main/LICENSE">GNU GPL version 3</a>, without any warranty.</p>
+  <p>JS8 uses parts of JS8Call; FT8 and FT4 use ft8_lib. See all <a href="https://github.com/lz1pks/DecaShack/blob/main/THIRD-PARTY.txt">third-party notices</a>. Names of radios, programs and sites belong to their owners, who are not connected with DecaShack.</p></div>
+  <p class="fl"><a href="https://github.com/lz1pks/DecaShack#readme">Manual</a><a href="https://github.com/lz1pks/DecaShack/blob/main/CHANGELOG.md">Version history</a><a href="https://github.com/lz1pks/DecaShack/issues">Report a problem</a><a href="https://github.com/lz1pks/DecaShack">Source code</a></p>
+</footer></section>
+</main>
+<script src="site.js"></script>
+</body>
+</html>
