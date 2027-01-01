@@ -13,9 +13,9 @@ const M=[
 ["RTTY","rtty",40.95,"The classic radioteletype, 45.45 baud and 170 Hz shift."],
 ["Olivia","olivia",50.48,"Slow text that stays readable through noise and fading."],
 ["Stork HF","stork",78.04,"Messages and files. Developed for DecaShack."],
-["Stork FM","storkfm",0,"The same over FM radios on 2 m and 70 cm, much faster."]];
+["Stork FM","storkfm",78.04,"The same over FM radios on 2 m and 70 cm, much faster."]];
 const P='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0l10 6-10 6z"/></svg>',Q='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1h10v10H1z"/></svg>';
-$("#tags").innerHTML=M.filter(m=>m[2]).map(m=>`<button class="play" data-m="${m[1]}" style="left:${m[2]}%" aria-label="Hear ${m[0]}">${P}${m[0].replace(" HF","")}</button>`).join("");
+$("#tags").innerHTML=M.map(m=>`<button class="play" data-m="${m[1]}" style="left:${m[2]}%" aria-label="Hear ${m[0]}">${P}${m[0]}</button>`).join("");
 $("#grid").innerHTML=M.map(m=>`<article><img src="img/m-${m[1]}.webp" width="600" height="340" loading="lazy" alt="${m[0]} on the waterfall"><button class="play" data-m="${m[1]}" aria-label="Hear ${m[0]}">${P}<span>Hear it</span></button><h3>${m[0]}</h3><p>${m[3]}</p></article>`).join("");
 const au=new Audio(); au.volume=.5; let now="";
 const mark=()=>document.querySelectorAll(".play").forEach(b=>{const on=b.dataset.m===now;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.querySelector("svg").outerHTML=on?Q:P;const s=b.querySelector("span");if(s)s.textContent=on?"Stop":"Hear it"});
