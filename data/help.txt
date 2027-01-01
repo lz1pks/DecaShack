@@ -9,6 +9,7 @@ DecaShack {VERSION} is one program for amateur radio digital modes on the PC. It
 - **CW**: Morse, received as text and sent from the keyboard.
 - **WSPR**: a beacon that shows how far low power reaches.
 - **Stork HF**: messages and files between two stations with DecaShack. Received data is checked and repeated where needed.
+- **Stork FM**: the same over FM radios on 2 m and 70 cm, much faster. Narrow or wide.
 
 ## Around the modes
 - Log with search, editing, import and export; map; awards; notice of new countries.
@@ -214,6 +215,25 @@ A mode of this program for messages and files between two stations with DecaShac
 - **Broadcast** sends up to 86 characters to everyone, without acknowledgement.
 
 The signal is about 2.4 kHz wide. Check that this is allowed where you use it, and pick a clear frequency. There are no agreed frequencies; those in the program are suggestions. Nothing is encrypted. The description is in docs/STORK_SPEC.md of the full package.
+
+# Stork FM
+Messages and files over FM radios, on 2 m and 70 cm. It is used like Stork HF. So far it was tested only in simulation, not yet with real radios.
+
+## Narrow or wide
+Both stations must choose the same. The list is at the right of "Answer incoming calls".
+- **Narrow** works with every FM radio, also through the microphone and speaker sockets. Sound from 340 to 2890 Hz, about 11 kHz on the air. Up to about 15 000 bits per second with a strong signal.
+- **Wide** is twice as fast, up to about 30 000 bits per second. Sound from 680 to 5780 Hz, about 20 kHz on the air. It needs the data socket of both radios, set to **9600** in the menu of the radio. The microphone and speaker sockets do not pass this sound. Do not use it on 2 m: the band plan allows 12 kHz there.
+
+## Setting up
+- With radio control the program selects FM and a suggested frequency. Without it, set both on the radio.
+- Open the squelch fully. Switch off tone squelch, noise reduction and the battery saver.
+- Keep the sound level to the radio low. Too much makes the signal too wide and distorted. If you have a deviation meter, press Tune: 2.5 kHz for narrow, 4 kHz for wide. Without one, raise "TX level" in small steps until the SNR at the other station stops rising, then go back one step.
+- Do not use it through voice repeaters.
+
+- With a long file and a strong signal one transmission lasts up to 18 seconds. Use low power, so the radio stays cool.
+- Both stations need version 3.2 or later.
+
+The frequencies in the program are suggestions, not agreed ones. Check the band plan of your country, and listen first.
 
 # Log, awards and map
 ## View log

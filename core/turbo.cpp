@@ -12,20 +12,22 @@ uint32_t crc32(const uint8_t* d, size_t n){ uint32_t c=~0u; while(n--){ c^=*d++;
 
 static std::vector<int> sRandom(int K){
   // Deterministic S-random interleaver: candidates from xorshift32(K*2654435761+attempt).
-  int S=(int)std::sqrt(K/2.0)*2/3;
+  int S=std::min(60,(int)std::sqrt(K/2.0)*2/3); // the limit keeps the search short for the long blocks of Stork FM
   for(int attempt=0;;attempt++){
     if(attempt && attempt%8==0 && S>1) S--;
     Xorshift32 r((uint32_t)K*2654435761u+attempt);
-    std::vector<int> pool(K), out; out.reserve(K);
+    std::vector<int> pool(K),prev(K+1),next(K+1),out; /* positions 1..K, 0 = end of the list */ out.reserve(K);
     for(int i=0;i<K;i++) pool[i]=i;
     for(int i=K-1;i>0;i--) std::swap(pool[i],pool[r.next()%(uint32_t)(i+1)]);
+    for(int i=0;i<=K;i++){ prev[i]=i?i-1:K; next[i]=i<K?i+1:0; }
+    // The last S values chosen are all at least S apart, so of each S wide group of values at most one is among them: three looks tell whether v fits
+    std::vector<int> grp(K/S+3,-1); auto near=[&](int q,int v){ return q>=0&&std::abs(q-v)<S; };
     bool ok=true;
-    while(!pool.empty()){
+    while(prev[0]){
       bool found=false;
-      for(size_t c=pool.size();c-- >0;){
-        int v=pool[c]; bool good=true;
-        for(int j=(int)out.size()-1;j>=0&&j>=(int)out.size()-S;j--) if(std::abs(out[j]-v)<S){good=false;break;}
-        if(good){ out.push_back(v); pool.erase(pool.begin()+c); found=true; break; }
+      for(int c=prev[0];c;c=prev[c]){
+        const int v=pool[c-1],b=v/S+1;
+        if(!near(grp[b-1],v)&&!near(grp[b],v)&&!near(grp[b+1],v)){ if((int)out.size()>=S){ int w=out[out.size()-S]; grp[w/S+1]=-1; } grp[b]=v; out.push_back(v); next[prev[c]]=next[c]; prev[next[c]]=prev[c]; found=true; break; }
       }
       if(!found){ ok=false; break; }
     }
@@ -121,5 +123,6 @@ bool Turbo::decode(const std::vector<float>& soft,std::vector<uint8_t>& bits,int
   }
   return false;
 }
-const Turbo& Turbo::get(int K){ static std::map<int,std::unique_ptr<Turbo>> m; static std::mutex mu; std::lock_guard<std::mutex> l(mu); auto& p=m[K]; if(!p) p.reset(new Turbo(K)); return *p; }
+const Turbo& Turbo::get(int K){ static std::map<int,std::unique_ptr<Turbo>> m; static std::mutex mu; { std::lock_guard<std::mutex> l(mu); auto i=m.find(K); if(i!=m.end()) return *i->second; }
+  std::unique_ptr<Turbo> t(new Turbo(K)); std::lock_guard<std::mutex> l(mu); auto& p=m[K]; if(!p) p=std::move(t); return *p; } // prepared outside the lock: other sizes stay available meanwhile
 }

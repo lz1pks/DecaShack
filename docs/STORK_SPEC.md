@@ -278,3 +278,77 @@ The caller then sends first. The receiver acknowledges each data frame with a bi
 `0xA5 | 'T' or 'F' | 1 if compressed | original length (4) | sent length (4) | CRC-32 of the original (4) | content`
 
 Compression is zlib, used only when it makes the content smaller. 'T' is UTF-8 text. 'F' is: name length (1), name, file bytes.
+
+## 16. Stork FM
+
+Used from program version 3.2 on. Call, header, acknowledgements, levels 0 to 2, turbo code and protocol are those of sections 1 to 15. This differs:
+
+| Item | Narrow | Wide | Basis |
+|---|---|---|---|
+| Sample clock of the modem | 12 000 Hz | 24 000 Hz | From the code |
+| Symbol of levels 3 to 15 | 344 samples = 28.67 ms: 320 useful + 24 cyclic prefix | the same samples = 14.33 ms | From the code |
+| Overlap of the symbols | 8 samples | 8 samples | From the code |
+| Carriers | 69, 37.5 Hz apart, 337.5 to 2887.5 Hz | 69, 75 Hz apart, 675 to 5775 Hz | From the code |
+| Longest frame | 17.4 s | 8.7 s | From the code |
+| All times of the protocol | as in HF | half | From the code |
+| Transmitter on before the signal | 250 ms or more | 250 ms or more | From the code |
+| Peak deviation, recommended | 2.5 kHz | 4 kHz | Choice |
+| Width on the air, 2 × (deviation + highest tone) | 10.8 kHz | 19.6 kHz | Calculated |
+
+Wide is the whole signal played at twice the speed. Narrow and wide cannot read each other.
+
+**Carrier power.** The power of carrier *c* (0..68) is proportional to the square root of its frequency, with the same total. Training symbols and pilots have this shape too. Reason: the noise of an FM receiver grows with the audio frequency.
+
+**Training and pilots.** Training symbol: exp(j·π·c²/69). Pilot places as in HF (*c* mod 12 = 1, 7, 4, 10 in turn), 23 pilot places in four symbols. Pilot signs: the xorshift32 generator of HF, seed 0x464D3639, one value for each of 69 carriers in each symbol.
+
+**Levels.** The code in the header is the level number. 8 blocks in a frame at most.
+
+| Level | Name | Symbols per block | User bits per block |
+|---|---|---|---|
+| 3 | QPSK 3/8 | 72 | 3416 |
+| 4 | QPSK 1/2 | 72 | 4552 |
+| 5 | 16QAM 3/8 | 72 | 6832 |
+| 6 | 16QAM 1/2 | 72 | 9104 |
+| 7 | 16QAM 7/10 | 72 | 12 752 |
+| 8 | 64QAM 3/5 | 72 | 16 392 |
+| 9 | 64QAM 3/4 | 72 | 20 488 |
+| 10 | 64QAM 17/20 | 72 | 23 224 |
+| 11 | 256QAM 3/4 | 72 | 27 320 |
+| 12 | 256QAM 17/20 | 72 | 30 968 |
+| 13 | 256QAM 9/10 | 72 | 32 784 |
+| 14 | 1024QAM 5/6 | 72 | 37 952 |
+| 15 | 1024QAM 9/10 | 72 | 40 984 |
+
+**Interleaver of the turbo code.** As in section 11, but the distance S is 60 at most.
+
+**Block.** The offset has 19 bits: the lower 16 in the first two bytes, the upper 3 in the top bits of the length. The length has 13 bits.
+
+**Version.** The version number in the call and its answer is 4. A station with a lower number is refused with a message.
+
+**Clock difference.** The receiver measures from the pilots how the two sound cards drift apart, and moves its window along.
+
+Net speed in bit/s, one direction with acknowledgements, steady signal. Path: FM modulator, receiver with a noise figure of 6 dB, filter of 11 kHz (narrow) or 17 kHz (wide), discriminator. Mean of two runs of 160 s, at -122 dBm and below in narrow 250 s (`tools/fm_sim.cpp`, seeds 1 and 2); no wrong data in any run. **Simulated. On the air: untested.**
+
+| Signal at the receiver | Narrow, data socket | Narrow, microphone path | Wide, data socket |
+|---|---|---|---|
+| -70 dBm | 15 218 | – | 32 164 |
+| -90 dBm | 15 370 | – | 21 791 |
+| -100 dBm | 9658 | 10 496 | 18 107 |
+| -105 dBm | 8994 | – | 13 068 |
+| -110 dBm | 6038 | – | 10 156 |
+| -114 dBm | 5078 | 4634 | 7238 |
+| -117 dBm | 4856 | – | 5420 |
+| -120 dBm | 3619 | – | 3597 |
+| -121.5 dBm | – | – | 2632 |
+| -122 dBm | 2633 | – | – |
+| -123 dBm | – | – | 1344 |
+| -124 dBm | 1398 | – | – |
+| -126 dBm | 753 | – | – |
+
+Below this only the 32-FSK levels work. One run each: narrow 72 at -128 dBm, wide 136 at -125 dBm.
+
+The microphone path has pre-emphasis, limiter and de-emphasis, and like the next lines also audio filters in both radios and 1 % distortion.
+
+At -80 dBm with audio filters, 1 % distortion and sound card clocks 50 ppm apart, one run each: narrow 15 005 through the data socket and 15 005 through the microphone path, wide 32 240.
+
+With the fading signal of a moving station (flutter 10 Hz, mean -95 dBm, three runs): narrow about 5100, wide about 9200.

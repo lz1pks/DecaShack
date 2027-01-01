@@ -22,7 +22,7 @@ public:
   State state() const { return st_; } std::string peer() const { return peer_; }
   size_t queued() const; bool idleTx() const { return !txing_&&txAt_<0; } bool receiving() const { return rx_.busy(); }
   LinkStats stats; double turnDelay=0.15; double ackExtra=1.3; // seconds; ackExtra covers sound-card latency
-  int maxLevel=NLEVELS-1; bool peakNorm=true; bool acceptCalls=true;
+  double clock=1; /* Stork FM wide runs the whole signal at twice the speed: 24 000 samples a second, and every time in here, also turnDelay and ackExtra, counts half a second as one */ int maxLevel=NLEVELS-1; const Form& form() const { return *F_; } void setForm(const Form& F){ F_=&F; rx_.form=&F; rx_.reset(); } /* only while not connected */ bool peakNorm=true; bool acceptCalls=true;
   std::function<void(const std::string&)> onLog; std::function<void(State)> onState;
   std::function<void(const std::string& from,const std::string& text,bool broadcast)> onText;
   std::function<void(const std::string& name,const std::vector<uint8_t>& data)> onFile;
@@ -37,11 +37,11 @@ public:
   void cancelTx(){ if(!txing_) txAt_=-1; }
 private:
   struct Slot { uint32_t off; std::vector<uint8_t> data; int sent=0; };
-  std::string my_,peer_; State st_=IDLE; Receiver rx_; Xorshift32 rng_; double now_=0,txAt_=-1,deadline_=-1,lastHeard_=0,idleGap_=2; bool txing_=false;
+  const Form* F_=&HF; std::string my_,peer_; State st_=IDLE; Receiver rx_; Xorshift32 rng_; double now_=0,txAt_=-1,deadline_=-1,lastHeard_=0,idleGap_=2; bool txing_=false;
   std::vector<float> wave_; std::function<void()> afterTx_;
   std::vector<uint8_t> q_; size_t qh_=0; uint32_t sndOff_=0,sentTo_=0; std::vector<Slot> out_; int lvl_=4,seq_=0,rep_=0,tries_=0,n_=1; bool fresh_=true; enum Await{NONE,ACK_DATA,ACK_IDLE,TURNED,CONACK,DISCACK} aw_=NONE;
-  uint16_t sid_=0,nonce_=0,oldSid_=0; double oldSidT_=-1e9; bool wantDisc_=false; int conTries_=0; int recForPeer_=4; bool peer2_=false; double marg_[NLEVELS]={}; int usable(int l) const { while(l>0&&!peer2_&&LEVELS[l].wire>=WIRE_V1) l--; return l; } // a 1.x partner does not know the newer levels
-  struct CapRec { float cap[NCAP],fsk; bool tone; }; double toneAdj_=1; std::vector<CapRec> hist_; int good_=0; bool hold_=false;
+  uint16_t sid_=0,nonce_=0,oldSid_=0; double oldSidT_=-1e9; bool wantDisc_=false; int conTries_=0; int recForPeer_=4; bool peer2_=false; double marg_[NLEVELS]={}; int usable(int l) const { while(l>0&&!peer2_&&F_->lv[l].wire>=WIRE_V1) l--; return l; } // a 1.x partner does not know the newer levels
+  struct CapRec { float cap[NCAPMAX],fsk; bool tone; }; double toneAdj_=1; std::vector<CapRec> hist_; int good_=0; bool hold_=false;
   std::vector<uint8_t> conReply_;
   int rSeq_=-1,rLvl_=-1,rN_=0; struct RS{ std::vector<float> soft; bool ok=false; int cnt=0; }; std::vector<RS> rs_;
   uint32_t rcvNext_=0; std::map<uint32_t,std::vector<uint8_t>> ooo_; std::vector<uint8_t> in_;

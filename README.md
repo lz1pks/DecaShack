@@ -6,9 +6,9 @@ By LZ1PKS, with Claude (the AI of Anthropic) as co-author.
 
 Copyright (C) 2026 LZ1PKS. Free software under the GNU General Public License, version 3, without any warranty. See "Licences" at the end.
 
-One Windows program for FT8, FT4, FT2, JS8, PSK31, RTTY, Olivia, CW, WSPR and Stork HF (a new data mode for messages and files). Radio control for 102 radios: nearly all Yaesu, Kenwood and Icom HF transceivers with a control socket (see "Other radios"), and the Aerial-51 ALT-512.
+One Windows program for FT8, FT4, FT2, JS8, PSK31, RTTY, Olivia, CW, WSPR, Stork HF (a new data mode for messages and files) and Stork FM (the same over FM radios on 2 m and 70 cm). Radio control for 102 radios: nearly all Yaesu, Kenwood and Icom HF transceivers with a control socket (see "Other radios"), and the Aerial-51 ALT-512.
 
-**Tested with real radios.** LZ1PKS has used all modes except Stork HF with both a TS-570D and an IC-706MKIIG, and they work reliably. Stork HF and the other radios have not been reported yet. Do your first tests into a dummy load.
+**Tested with real radios.** LZ1PKS has used all modes except Stork HF and Stork FM with both a TS-570D and an IC-706MKIIG, and they work reliably. Stork HF, Stork FM and the other radios have not been reported yet. Do your first tests into a dummy load.
 
 ## Download
 
@@ -165,6 +165,9 @@ Dial frequency in kHz, USB. For CW it is the frequency of the signal; the progra
 | 10 m | 28074 | 28184 | 28120 | 28060 | 28305 |
 | 6 m | 50313 | – | 50290 | 50060 | – |
 | 2 m | 144174 | – | – | 144060 | – |
+| 70 cm | 432174 | – | – | – | – |
+
+Stork FM: 144.925 MHz (2 m, narrow), 433.700 MHz (70 cm, narrow) and 433.650 MHz (70 cm, wide), my suggestions. They lie in the segments for digital communications of the [IARU Region 1 VHF handbook 11.01](https://www.iaru-r1.org/wp-content/uploads/2026/12/IARU-VHF-11.01.pdf), sections 7.4 and 7.5. Your country may differ.
 
 | | **FT4** | **JS8** |
 |---|---|---|
@@ -190,7 +193,7 @@ WSPR: 1836.6, 3568.6, 5364.7, 7038.6, 10138.7, 14095.6, 18104.6, 21094.6, 24924.
 
 ## Use
 
-Type a frequency in MHz, choose USB or LSB, press "Set radio". All modes here normally use USB on every band (for RTTY see below). Both Stork stations must use the same sideband.
+Type a frequency in MHz, choose USB or LSB, press "Set radio". All modes here normally use USB on every band (for RTTY see below), Stork FM uses FM. Both Stork stations must use the same sideband.
 
 * **FT8 / FT4 / FT2.** Press "Call CQ", or double-click a decoded line to answer. The rest is automatic. Contacts are saved in `log.adi`.
 * **Auto: call CQ.** Calls CQ, answers the stations that call you, finishes and logs each contact, then takes the next caller. Of callers heard in the same slot the strongest goes first; the others wait their turn. With nobody waiting it calls CQ again.
@@ -237,6 +240,17 @@ Type a frequency in MHz, choose USB or LSB, press "Set radio". All modes here no
 * **Buttons F1 to F5** send ready texts at once. CW, PSK31, RTTY, Olivia, JS8 and Stork each have their own set. Right-click a button with an empty text box to edit its text, then right-click again to store it. `{MY}`, `{HIS}`, `{GRID}` and `{RIG}` (radio model) are filled in when sending, also `{SNR}`, and `{RST}` in CW, RTTY, Olivia and PSK31. In Stork, F1 is a broadcast; the others need a connection.
 * **Distance and bearing** are shown when both locators are known. FT8, FT4, FT2 and JS8: the "km" column; in FT8, FT4 and FT2 also the line under "DX call". JS8, CW, RTTY, Olivia and PSK31: type the locator in "His locator", or double-click it in the received text; double-clicking a callsign fills "His call". Stork: shown when the other station sends its locator in a CQ or report. Locators are remembered by callsign and read back from `log.adi`. The distance is also logged. With 4-character locators it can be wrong by about 100 km, so enter your own with 6 characters.
 * **Stork HF.** Enter the other callsign, press Connect. Choose **Message** or **File** below, then Send. You can also drop a file on the window. Received files are checked and saved in the folder in Settings. "Broadcast" sends up to 86 characters to everyone, without acknowledgement.
+* **Stork FM.** Used like Stork HF, but over FM radios. **Both stations must choose the same width:**
+
+| | Narrow | Wide |
+|---|---|---|
+| Radio connection | any, also microphone and speaker sockets | data socket set to 9600, on both radios |
+| Sound | 340 to 2890 Hz | 680 to 5780 Hz |
+| On the air, calculated | about 11 kHz at 2.5 kHz deviation | about 20 kHz at 4 kHz deviation |
+| Speed, strong signal, simulated | about 15 000 bit/s | about 32 000 bit/s |
+| Suggested frequency | 144.925 and 433.700 MHz | 433.650 MHz. Not for 2 m, where the band plan allows 12 kHz |
+
+  Open the squelch fully. Keep the sound level to the radio low: too much makes the signal too wide. With a deviation meter, press Tune and set 2.5 or 4 kHz. Without one, raise "TX level" in small steps until the SNR at the other station stops rising, then go back one step. With radio control the program selects FM by itself; with "data mode" ticked in Settings it selects the FM data mode of radios that have one. The frequencies are suggestions, not agreed ones: check the band plan of your country.
 
 **STOP TX** or the **Esc** key ends any transmission at once.
 
@@ -246,7 +260,7 @@ If the PC freezes while transmitting with CAT keying, the radio stays in transmi
 
 * **Automatic operation.** Stay at the radio, and check what your licence says about automatic stations. Since 2019 [ARRL does not accept fully automated contacts](https://www.arrl.org/news/arrl-contest-and-dxcc-rules-now-prohibit-automated-contacts) for DXCC and its contests: the operator must start each contact. Other awards may have similar rules.
 * **WSPR** transmits for almost 2 minutes at full duty: use low power, 5 W or less is usual. A beacon without you near the radio may need a special permission in your country; check your licence.
-* Stork is about 2.4 kHz wide and connects automatically. All versions connect to each other, but both stations need 2.0 or later for its full speed. Check your licence for allowed bandwidth and segments, and pick a clear frequency.
+* Stork HF is about 2.4 kHz wide, Stork FM about 11 or 20 kHz. Both connect automatically. All versions connect to each other, but both stations need 2.0 or later for its full speed. Check your licence for allowed bandwidth and segments, and pick a clear frequency.
 * The waveform is published in `docs/STORK_SPEC.md`, since many administrations require that for new modes. Ask yours if unsure.
 * Nothing on the air is encrypted.
 * FT2 is a young mode. This version follows its published structure. LZ1PKS reports that it works reliably on the air, also with stations that use other FT2 programs.
@@ -317,10 +331,12 @@ If the PC freezes while transmitting with CAT keying, the radio stays in transmi
 | Sound level sliders, Windows XP mixer and Windows 7 endpoint | Against simulated sound cards: 221 checks passed, and moved by mouse and keyboard in the program |
 | FT8 on 60 real off-air recordings (version 1.0, decoder unchanged) | 1018 of 1289 messages listed in the reference files were decoded (79 %) |
 | Stork over simulated HF channels, 628 runs | No corrupted data. See `docs/COMPARISON.md` |
+| Stork FM, narrow and wide, over a simulated FM radio path (`make test-fm0` to `test-fm4` and single runs, -120 to -70 dBm at the receiver) | No corrupted data. Also with the audio filters of real radios, 1 % distortion and sound card clocks up to 150 ppm apart. Fast fading of a moving station costs half the speed or more |
+| Stork FM between two copies of the program, with an emulated TS-2000: messages and files in both widths | Files identical: 100 000 bytes in wide with 3.2; with the test version 3.1 also in narrow, and 300 000 bytes in wide in 80 s without noise. The radio was switched to FM and back to USB |
 | Stork 2.0 with the modem of 1.9, simulated, both directions, -5 to 30 dB | Messages and files identical |
 | ±100 ppm sound card error, ±80 Hz tuning error, radio filter, interfering carrier | Passed |
 
-**Not tested, or not reported yet:** the radio power slider on radios other than the TS-570D, real radios other than the TS-570D and IC-706MKIIG, the automatic SWR stop on radios other than the TS-570D, Stork HF with real radios and on the air, the real time servers, GridTracker itself, FT2 contacts on QRZ.com and eQSL.cc (they may refuse this young mode), CW from a hand key, real Windows 7, a real E8200 or Q9300, VARA side by side.
+**Not tested, or not reported yet:** the radio power slider on radios other than the TS-570D, real radios other than the TS-570D and IC-706MKIIG, the automatic SWR stop on radios other than the TS-570D, Stork HF and Stork FM with real radios and on the air, the real time servers, GridTracker itself, FT2 contacts on QRZ.com and eQSL.cc (they may refuse this young mode), CW from a hand key, real Windows 7, a real E8200 or Q9300, VARA side by side.
 
 ## Build
 

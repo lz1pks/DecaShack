@@ -9,7 +9,7 @@
 #include <ctime>
 #include <map>
 namespace deca { typedef std::string S;
-RateWindow rateWindow(int m){ switch(m){ case 0: return {30,20}; case 5: return {15,10}; case 1: return {7.5,5}; case 6: return {60,35}; case 3: return {30,15}; case 8: return {20,7}; default: return {10,3}; } }
+RateWindow rateWindow(int m){ switch(m){ case 0: return {30,20}; case 5: return {15,10}; case 1: return {7.5,5}; case 6: return {60,35}; case 3: return {30,15}; case 10: return {30,23}; case 8: return {20,7}; default: return {10,3}; } }
 double RateMeter::rate(double a,double b) const { double n=0; for(auto&e:e_){ double x=std::max(a,e.a),y=std::min(b,e.b); if(y>x) n+=e.n*(y-x)/(e.b-e.a); } return b>a?n/(b-a):0; }
 void RateMeter::add(double a,double b,double n){ if(n<=0) return; if(b-a<0.01) a=b-0.01; if(bits_>0&&b<last_-60){ e_.clear(); last_=b-1e6; } /* the clock was set back */
   if(bits_<=0) first_=a; if(bits_<=0||cut_||a>last_+w_.gap){ if(bits_>0) over(shi_,slo_); flow_=a; fbits_=0; cut_=false; } bits_+=n; fbits_+=n; e_.push_back({a,b,n}); last_=std::max(last_,b); if(bits_==n) last_=b; while(!e_.empty()&&e_.front().b<last_-w_.len) e_.pop_front();
@@ -18,7 +18,7 @@ void RateMeter::over(double& hi,double& lo) const { double s=last_-flow_; if(s<w
 double RateMeter::now(double t) const { if(bits_<=0||t-last_>w_.gap||t<last_-60) return 0; double l=std::min(w_.len,std::max(last_-flow_,w_.len/5)); return rate(last_-l,last_); }
 double RateMeter::highest() const { double h=shi_,l=slo_; if(bits_>0) over(h,l); return hi_>=0?hi_:h>=0?h:bits_>0?bits_/std::max(0.01,last_-first_):0; }
 double RateMeter::lowest() const { double h=shi_,l=slo_; if(bits_>0) over(h,l); return lo_>=0?lo_:l>=0?l:highest(); }
-void ContactMeter::begin(const S& c,int mode,double t,bool timed){ call_=c; timed_=timed; turn_=mode==2||mode==4||mode==7||mode==8; t0_=t; tx_=rx_=s_=0; sn_=0; r_=RateMeter(rateWindow(mode)); cs_.clear(); cn_.clear(); st_=mode==0||mode==1||mode==5?15:mode==6?30:mode==3?10:5; c0_=timed?t:-1; rxEnd_=-1e18; }
+void ContactMeter::begin(const S& c,int mode,double t,bool timed){ call_=c; timed_=timed; turn_=mode==2||mode==4||mode==7||mode==8; t0_=t; tx_=rx_=s_=0; sn_=0; r_=RateMeter(rateWindow(mode)); cs_.clear(); cn_.clear(); st_=mode==0||mode==1||mode==5?15:mode==6?30:mode==3||mode==10?10:5; c0_=timed?t:-1; rxEnd_=-1e18; }
 static const int STEPS=120; // more than this: two steps become one
 int ContactMeter::at(double t){ if(c0_<0||!(t-c0_<1e8)) return -1; while(t-c0_>=(double)STEPS*st_){ size_t n=(cs_.size()+1)/2; for(size_t i=0;i<n;i++){ CourseStep a=cs_[2*i],b; int na=cn_[2*i],nb=0; if(2*i+1<cs_.size()){ b=cs_[2*i+1]; nb=cn_[2*i+1]; } a.tx+=b.tx; a.rx+=b.rx; a.rxSecs+=b.rxSecs; a.snr+=b.snr; a.level=std::max(a.level,b.level); cs_[i]=a; cn_[i]=na+nb; } cs_.resize(n); cn_.resize(n); st_*=2; }
   int k=std::max(0,(int)floor((t-c0_)/st_)); if(k>=(int)cs_.size()){ cs_.resize(k+1); cn_.resize(k+1); } return k; }

@@ -2,6 +2,23 @@
 
 The version number is in the window title and in the file properties of `DecaShack.exe`. Dates are UTC.
 
+## 3.2 (1 January 2027)
+* First public version with **Stork FM**; 3.0 and 3.1 below were test versions. Stork FM has only been simulated: not yet tested with real radios.
+* Stork FM is faster with very weak signals: the two lowest QPSK levels have longer blocks, and QPSK 3/8 replaces QPSK 1/4. In simulation wide at -120 dBm gives 3600 bit/s (3.1: 2900, 3.0: 3200), and narrow at -124 dBm 1400 (3.1: 720, 3.0: 1080). Speeds with stronger signals are unchanged.
+* Stork FM needs 3.2 at both stations; the program says so if one is older. Stork HF is unchanged.
+
+## 3.1 (1 January 2027)
+* **Stork FM is much faster**: in simulation with the filters and distortion of real radios about 15 000 bit/s narrow (was 9000) and 31 000 wide (was 18 000), acknowledgements included. Also faster with weak signals, except at the very limit in wide.
+* New for this: a shorter guard interval, 69 carriers, longer blocks, 1024QAM, more power for the upper tones, and the receiver follows the difference of the two sound card clocks.
+* Stork FM of 3.0 and 3.1 cannot connect to each other; the program says so. Stork HF is unchanged.
+* Stork starts faster on old PCs: its tables are made about seven times quicker, and in the background.
+
+## 3.0 (1 January 2027)
+* New mode **Stork FM**: messages and files over FM radios on 2 m and 70 cm. Narrow for every FM radio, wide (twice as fast) for radios with a 9600 data socket. In simulation up to about 9000 and 18 000 bit/s. Not yet tested with real radios.
+* The program selects FM by radio control, and goes back to USB when you leave the mode.
+* 70 cm added to the bands, with the usual FT8 frequency.
+* The signal of Stork HF is unchanged: it connects to all earlier versions.
+
 ## 2.12 (30 December 2026)
 * Texts, pictures and tests brought up to date. Functions and signals are those of 2.11.
 
